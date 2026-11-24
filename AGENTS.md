@@ -1,3 +1,9 @@
+---
+title: Agent Instructions
+description: Agent Instructions
+ref: agents
+---
+
 # Agent Instructions
 
 ## General

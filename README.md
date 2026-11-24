@@ -1,3 +1,9 @@
+---
+title: Trial DevOps
+description: Trial DevOps
+ref: readme
+---
+
 # Trial DevOps
 
 Test project for the [`cmake/lib`](cmake/lib/) CMake boilerplate submodule.
@@ -9,7 +15,8 @@ This repository exists to exercise and validate the CMake build infrastructure p
 paths, toolchains, and features supported by the submodule.
 
 For full documentation of the build system, see the submodule's
-[README](cmake/lib/README.md) and [build script docs](build.md).
+[README](https://github.com/scanframe-org/sf-cmake/blob/main/README.md)
+and [build script docs](https://github.com/scanframe-org/sf-cmake/blob/main/doc/build-script.md).
 
 ## Project Structure
 
@@ -69,12 +76,12 @@ Current configured versions (from `build.ini`):
 | `msvc`    | MSVC native on Windows or via Wine              |
 
 Build commands can be wrapped with `wine` or `docker` subcommands for nested execution
-environments. See [build.md](build.md) for details.
+environments. See [build-script.md](https://github.com/scanframe-org/sf-cmake/blob/main/doc/build-script.md) for details.
 
 ## CI/CD Pipeline
 
-GitLab CI configuration is located in [`gitlab-ci/`](gitlab-ci/). The main pipeline
-[`main.gitlab-ci.yml`](gitlab-ci/main.gitlab-ci.yml) triggers child pipelines for building,
+GitLab CI configuration is located in the `tpl/root/gitlab-ci` directory of the git submodule in `cmake/lib`.
+The main pipeline `main.gitlab-ci.yml` triggers child pipelines for building,
 testing, and coverage reporting.
 
 Pipeline stages:
@@ -99,6 +106,6 @@ commits. The CI pipeline also runs this check in the `check-env` job.
 
 ## Documentation
 
-- Build script: [build.md](build.md)
-- Code conventions: [doc/code-conventions.md](doc/code-conventions.md)
-- Submodule docs: [cmake/lib/README.md](cmake/lib/README.md)
+- Build script: [build.md](https://github.com/scanframe-org/sf-cmake/blob/main/build-script.md)
+- Code conventions: [doc/code-conventions.md](https://github.com/scanframe-org/sf-cmake/blob/main/doc/code-conventions.md)
+- Submodule docs: [cmake/lib/README.md](https://github.com/scanframe-org/sf-cmake/blob/main/README.md)
