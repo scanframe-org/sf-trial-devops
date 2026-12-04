@@ -1,0 +1,28 @@
+# 00:00:18 | --build gnu-coverage
+7ddefd515add41f31320db68d35dbefb6a587ee1512ea9256d2529f7cf774159
+# 00:00:04 | run -p gnu-coverage -- ./hello-world.bin
+33acee54465e219020472699ffe1ea13494e1e7c5eb8825ace829ee3a8fa9257
+# 00:00:20 | --build gnu-release
+40c50deff48471e48bcaad10df488fb15dd0579fa62e1604e2e1036bdfe6421b
+# 00:00:03 | run -p gnu-release -- ./hello-world.bin
+3989ed5324901530eca3640abf74156b8f17a57f5ec239a16a4fbf2425b0f3a5
+# 00:00:17 | --build gw-coverage
+f67bfbb80ae1464126a429c086e630e9757c3fc12c8a7c84df38fba99b816be8
+# 00:00:04 | run -p gw-coverage -- hello-world.exe
+4048ed4d293c94217496a759a8a9fb958cd4195f67532dec68b370fdb2e64d48
+# 00:00:22 | --build gw-release
+77f0ed93c2635df2d6d80d019255345a39757b53e2a9ffa57c8bd8ec422f3e73
+# 00:00:04 | run -p gw-release -- hello-world.exe
+bd3c8441855d0d08a18eb7f7019aeec6e1bfadf21dc60dc9164f133185a9e433
+# 00:00:24 | --build ga-release
+2e50c340874f688e3182713dca79e51cb428a6b73cf30fb780ec6dba6b8674cd
+# 00:00:04 | run -p ga-release -- ./hello-world.bin
+b801b3de2905db2957c66abd1dc82d8c5460a1c2c7547f174f271267cffd033a
+# 00:02:37 | --build mingw-release
+3bf2f892cfc1e3afee4f4c4aa9b2fd1186c99e53ef84c1a71e0b5df443307a22
+# 00:00:06 | run -p mingw-release -- hello-world.exe
+984179b28ef234a711a13b9717d394864bc2cefa1e29c1f1d6d9afd38ae9ce69
+# 00:03:04 | --build msvc-release
+da2449b78d589fa2b6432053923394030179c8a2b70e82b7377495389607c443
+# 00:00:02 | run -p msvc-release -- hello-world.exe
+931ebe4c4ab70cea8478e804fc07e2e18ecf41bad1f033134b7466ba1d57d454
