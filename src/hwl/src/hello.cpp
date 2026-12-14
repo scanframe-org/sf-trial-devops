@@ -29,16 +29,20 @@ std::string utcTimeString()
 bool isQemu()
 {
 #if !IS_WIN
-	// QEMU user-mode (Docker with binfmt_misc): the host registers an emulator handler.
-	if (std::filesystem::exists("/proc/sys/fs/binfmt_misc/qemu-aarch64"))
-	{
-		return true;
-	}
-	// QEMU system emulation (a full VM) with virtio devices.
-	if (std::filesystem::exists("/sys/bus/virtio"))
-	{
-		return true;
-	}
+	static const bool flag = [] {
+		// QEMU user-mode (Docker with binfmt_misc): the host registers an emulator handler.
+		if (std::filesystem::exists("/proc/sys/fs/binfmt_misc/qemu-aarch64"))
+		{
+			return true;
+		}
+		// QEMU system emulation (a full VM) with virtio devices.
+		if (std::filesystem::exists("/sys/bus/virtio"))
+		{
+			return true;
+		}
+		return false;
+	}();
+	return flag;
 #endif
 	return false;
 }
@@ -46,11 +50,11 @@ bool isQemu()
 bool isWine()
 {
 #if IS_WIN
-	static const bool underWine = [] {
+	static const bool flag = [] {
 		HMODULE ntdll = ::GetModuleHandleW(L"ntdll.dll");
 		return ntdll && ::GetProcAddress(ntdll, "wine_get_version") != nullptr;
 	}();
-	return underWine;
+	return flag;
 #else
 	return false;
 #endif
@@ -58,7 +62,6 @@ bool isWine()
 
 std::string getWineVersion()
 {
-	std::string retval;
 #if IS_WIN
 	static const char* version = reinterpret_cast<const char*>(UINTPTR_MAX);
 	// Sentry for Wine version detection.
